@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediDrop | Pharmacy & Medicine Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="container flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Delivery to: <strong>10012, New York</strong></span>
+                </div>
+                <div>Call us: 1-800-MEDIDROP</div>
+            </div>
+        </div>
+        <div class="container header-main">
+            <div class="logo" onclick="app.switchView('view-shop')">
+                <div class="logo-icon">+</div>
+                MediDrop
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="mainSearch" placeholder="Search for medicines, health products...">
+                <button class="search-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <button class="cart-toggle" id="cartToggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <div id="view-shop" class="view active">
+            
+            <section class="hero">
+                <div class="container">
+                    <h1>Your Pharmacy,<br>Delivered Fast.</h1>
+                    <p>Order genuine medicines and everyday health essentials online. Upload prescription for Rx items.</p>
+                    <button class="btn btn-primary" style="padding: 14px 28px; font-size: 1rem;" onclick="document.getElementById('mainSearch').focus()">Start Shopping</button>
+                </div>
+            </section>
+
+            <div class="container" style="margin-top: 40px;">
+                <div class="categories-wrapper">
+                    <div class="categories-chips" id="catChips">
+                        <div class="chip active" data-cat="All">All Products</div>
+                        <div class="chip" data-cat="Pain Relief">Pain Relief</div>
+                        <div class="chip" data-cat="Vitamins">Vitamins & Supplements</div>
+                        <div class="chip" data-cat="Skincare">Skincare</div>
+                        <div class="chip" data-cat="Baby Care">Baby Care</div>
+                        <div class="chip" data-cat="Diabetes">Diabetes Care</div>
+                        <div class="chip" data-cat="Heart Health">Heart Health</div>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    </div>
+                
+                <div id="noProducts" class="hidden" style="text-align: center; padding: 60px 0; color: var(--gray-500);">
+                    <h3>No products found for this search.</h3>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-checkout" class="view container">
+            <h1 style="margin-bottom: 32px; font-size: 2rem;">Checkout</h1>
+            
+            <div class="checkout-layout">
+                <div class="checkout-form-area">
+                    <form id="checkoutForm" novalidate>
+                        
+                        <div class="checkout-section">
+                            <h2>1. Delivery Address</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" class="form-control" id="fName" required>
+                                    <span class="error-msg">Required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" class="form-control" id="lName" required>
+                                    <span class="error-msg">Required</span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                    <span class="error-msg">Required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                    <span class="error-msg">Valid email required</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Street Address & Apt/Suite</label>
+                                <textarea class="form-control" id="address" required></textarea>
+                                <span class="error-msg">Address is required</span>
+                            </div>
+                        </div>
+
+                        <div class="checkout-section">
+                            <h2>2. Delivery Slot</h2>
+                            <label style="display:block; margin-bottom: 12px; font-size: 0.875rem; font-weight: 500; color: var(--gray-800);">Select Preferred Time</label>
+                            <div class="slot-grid" id="slotGrid">
+                                <div class="selectable-card active" data-val="Today Morning">
+                                    <strong>Morning</strong>
+                                    <span>Today, 9 AM - 12 PM</span>
+                                </div>
+                                <div class="selectable-card" data-val="Today Afternoon">
+                                    <strong>Afternoon</strong>
+                                    <span>Today, 12 PM - 4 PM</span>
+                                </div>
+                                <div class="selectable-card" data-val="Today Evening">
+                                    <strong>Evening</strong>
+                                    <span>Today, 4 PM - 8 PM</span>
+                                </div>
+                                <div class="selectable-card" data-val="Tomorrow Morning">
+                                    <strong>Tomorrow Morning</strong>
+                                    <span>9 AM - 12 PM</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selectedSlot" value="Today Morning">
+                        </div>
+
+                        <div class="checkout-section">
+                            <h2>3. Payment Method</h2>
+                            <div class="payment-grid" id="paymentGrid">
+                                <div class="selectable-card active" data-val="Card">
+                                    <strong>💳 Credit / Debit Card</strong>
+                                    <span>Pay securely online</span>
+                                </div>
+                                <div class="selectable-card" data-val="COD">
+                                    <strong>💵 Cash on Delivery</strong>
+                                    <span>Pay when you receive</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selectedPayment" value="Card">
+                        </div>
+                        
+                    </form>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="card">
+                        <h3 style="margin-bottom: 20px; font-size: 1.125rem;">Order Summary</h3>
+                        <div id="checkoutItemsList" style="margin-bottom: 20px; border-bottom: 1px solid var(--gray-200); padding-bottom: 20px;">
+                            </div>
+                        
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="coSubtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee</span>
+                            <span id="coDelivery">$0.00</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total to Pay</span>
+                            <span class="text-emerald" id="coTotal">$0.00</span>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-block" id="placeOrderBtn" style="padding: 14px; font-size: 1rem;">Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-confirmation" class="view container">
+            <div class="success-card">
+                <div class="success-icon">✓</div>
+                <h1>Order Confirmed!</h1>
+                <p style="color: var(--gray-500); font-size: 1.125rem; margin-bottom: 24px;">Thank you for shopping with MediDrop. Your health essentials are on the way.</p>
+                
+                <div class="order-meta">
+                    <div class="meta-col">
+                        <span>Order ID</span>
+                        <strong id="confOrderId">#MD-123456</strong>
+                    </div>
+                    <div class="meta-col">
+                        <span>Est. Delivery</span>
+                        <strong id="confDelivery">Today, 9 AM - 12 PM</strong>
+                    </div>
+                    <div class="meta-col">
+                        <span>Payment Method</span>
+                        <strong id="confPayment">Card</strong>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline" onclick="app.switchView('view-shop')">Continue Shopping</button>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">×</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="free-delivery-msg" id="deliveryMsg">Add $20 more for FREE delivery!</div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span id="cartDelivery">$5.00</span>
+            </div>
+            <div class="summary-total" style="margin-top: 12px; padding-top: 12px; margin-bottom: 16px;">
+                <span>Total</span>
+                <span class="text-emerald" id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn" disabled style="padding: 12px; font-size: 1rem;">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="rxModalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 style="font-size: 1.25rem;">Upload Prescription</h3>
+                <button class="close-cart" id="closeRxModal">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.875rem; color: var(--gray-500); margin-bottom: 20px;">The item "<strong id="rxItemName"></strong>" requires a valid prescription. Please upload a clear image of your doctor's prescription.</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="rxInput" accept="image/*">
+                    <div id="uploadPrompt">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">Click or drag image to upload</div>
+                        <div style="font-size: 0.75rem; color: var(--gray-500); margin-top: 8px;">JPG, PNG up to 5MB</div>
+                    </div>
+                    <img id="rxPreview" src="" alt="Prescription Preview">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelRxBtn">Cancel</button>
+                <button class="btn btn-primary" id="submitRxBtn" disabled>Upload & Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
